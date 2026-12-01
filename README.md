@@ -1,49 +1,36 @@
-# Princípios do Design
+# Plataforma CAMUL · Grupo 3
 
-Plataforma interativa da unidade curricular **CAMUL** (Conceção e Autoria Multimédia), ISEP.
-Apresenta os princípios fundamentais da composição visual numa experiência guiada pelo scroll,
-e introduz a equipa através de avatares em vídeo criados com o **D-ID**.
+Plataforma web da unidade curricular **CAMUL** (Conceção e Autoria Multimédia), ISEP, 2026/2027.
+Aloja o MOOC **Acolher no Terreno** e o portfólio do grupo (teoria da cor, composição visual e MOOC).
 
-## Conteúdos
+## Páginas
 
-1. Regra dos terços
-2. Esquerda ou direita (padrão em Z)
-3. Espaço negativo e positivo
-4. Contraste e tamanho (WCAG)
-5. Tipografia
-6. Hierarquia visual
-7. Equilíbrio simétrico e assimétrico
-8. Peso visual
+| Ficheiro | Conteúdo |
+| --- | --- |
+| `index.html` | Início: apresentação, acesso às três áreas, equipa |
+| `mooc.html` | 5 módulos com objetivos, aulas (Udemy), quiz de 5 perguntas com feedback, progresso e comentários |
+| `portfolio.html` | 11 trabalhos com autores, data, objetivo e princípios; filtros por área e tipo, pesquisa; sistema de cor |
+| `composicao.html` | Guia interativo dos princípios de composição visual e avatares D-ID da equipa |
+| `faq.html` | 17 perguntas frequentes com pesquisa |
+| `privacidade.html`, `obrigado.html`, `404.html` | Privacidade, confirmação de envio e erro |
 
-## Estrutura
+## Como alterar conteúdos
 
-```
-index.html      página única (HTML, CSS e JS sem dependências)
-videos/         vídeos D-ID da equipa e imagens de capa
-netlify.toml    configuração do deploy
-```
-
-## Correr localmente
-
-Abrir `index.html` no browser, ou servir a pasta:
+Os módulos, as perguntas dos quizzes, os trabalhos do portfólio e a FAQ estão em `tools/data.py`.
+Depois de editar, gerar as páginas outra vez:
 
 ```
-npx serve .
+python3 tools/gen.py
 ```
 
-## Deploy no Netlify
+`composicao.html` é editado diretamente.
 
-Site estático, sem passo de build. Ligar o repositório no Netlify (ou arrastar a pasta para app.netlify.com/drop);
-o `netlify.toml` publica a raiz do projeto.
+## Deploy
+
+Site estático, sem passo de build. O Netlify publica a raiz do repositório (`netlify.toml`).
+Os formulários de comentários usam Netlify Forms (ativar a deteção de formulários no painel do Netlify).
 
 ## Equipa
 
-| Membro | Secções |
-| --- | --- |
-| Miguel | Regra dos terços, Esquerda ou direita |
-| Guilherme | Espaço negativo e positivo |
-| Vicente | Contraste e tamanho, Tipografia |
-| Manel | Hierarquia visual |
-| Francisco | Equilíbrio, Peso visual |
-
-Cada membro criou o seu próprio avatar com o D-ID.
+Miguel Póvoas, Guilherme Melo, Vicente Teixeira, Manuel Sá, Francisco Silveira.
+Cada membro criou o seu avatar com o D-ID (`videos/`).
