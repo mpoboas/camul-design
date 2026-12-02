@@ -225,3 +225,10 @@ details .ans p+p{margin-top:10px}
 .pn a{text-decoration:none}
 .pn a:hover{text-decoration:underline}
 .art:target{outline:3px solid var(--accent-l);outline-offset:3px}
+
+.opt:focus-within{outline:2px solid var(--accent-l);outline-offset:2px}
+.chip:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent-l);outline-offset:3px}
+.vid{margin-top:20px;display:grid;gap:14px}
+.vid figure{margin:0;background:#000;border-radius:16px;overflow:hidden}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vid figcaption{background:var(--white);border:1px solid var(--hair);border-top:0;border-radius:0 0 16px 16px;padding:8px 12px;font-size:14px;color:var(--gray)}

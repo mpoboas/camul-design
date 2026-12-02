@@ -339,7 +339,8 @@ FAQ = [
  ("MOOC", [
   ("Para quem é o curso?", ["Para voluntários sem formação prévia que vão apoiar um centro de acolhimento de pessoas deslocadas por uma crise, sobretudo nas primeiras horas do primeiro turno."]),
   ("Quanto tempo demora?", ["São 33 minutos de vídeo, cerca de 45 minutos com as atividades e os quizzes. As 5 lições são independentes e podem ser feitas por qualquer ordem."]),
-  ("Onde estão os vídeos?", ["As aulas em vídeo estão no Udemy, onde o curso é gratuito. Aqui encontra os objetivos de cada módulo, as ligações diretas para cada aula, um quiz de 5 perguntas e o registo do seu progresso."]),
+  ("Onde estão os vídeos?", ["Os 12 vídeos das aulas estão em cada módulo, nesta plataforma, em versão leve (720p). O curso completo, gratuito, está também no Udemy, e cada vídeo tem uma ligação para a aula correspondente."]),
+  ("Os vídeos têm legendas?", ["Ainda não. Por agora, cada módulo resume por escrito o objetivo e os pontos principais no quiz e no feedback de cada resposta."]),
   ("O curso dá certificado?", ["O Udemy emite certificados apenas para cursos pagos, por isso este curso gratuito não tem certificado."]),
   ("Posso repetir os quizzes?", ["Sim, quantas vezes quiser. Cada opção tem uma explicação, por isso vale a pena ler também o feedback das respostas erradas."]),
   ("O que é o tour 360°?", ["É um modelo navegável do centro de acolhimento onde se passam os cenários, captado pela equipa com Matterport e organizado em 8 pontos numerados. Está no módulo 3."]),
@@ -363,3 +364,13 @@ for _m in MODULES:
         _o=list(_o); _f=list(_f)
         _o[_c],_o[_t] = _o[_t],_o[_c]; _f[_c],_f[_t] = _f[_t],_f[_c]
         _m["quiz"][_i] = (_q,_o,_t,_f)
+
+
+# Vídeos de cada módulo (versões comprimidas a 720p dos vídeos do Udemy): (ficheiro, título, id da aula no Udemy)
+VIDEOS = {
+ "m1": [("m1-a", "Os três passos do primeiro contacto", "58576775"), ("m1-b", "Cenário: o primeiro turno na receção", "58896275")],
+ "m2": [("m2-a", "Quem atendo primeiro?", "58725903"), ("m2-b1", "Cenário: a zona de espera (1/3)", "58725905"), ("m2-b2", "Cenário: a zona de espera (2/3)", "58878805"), ("m2-b3", "Cenário: a zona de espera (3/3)", "58878857")],
+ "m3": [("m3-a", "O circuito do centro", "58725907"), ("m3-b", "Cenário: a Olena junto ao mapa", "58725909")],
+ "m4": [("m4-a", "Proteger dados é proteger pessoas", "58725911"), ("m4-b", "Cenário: o balcão de registo", "58725913")],
+ "m5": [("m5-a", "A passagem de turno", "58725915"), ("m5-b", "Cenário: a mudança de turno", "58725917")],
+}

@@ -15,7 +15,7 @@ function render(){
     if(st){const base=st.textContent.split('·')[0].trim();st.textContent=base+' · '+(p===100?'concluído':p>0?p+'%':'por começar');}
     const link=document.querySelector(`.modlink[data-mod="${id}"]`); if(link) link.classList.toggle('done',p===100);
     const b=document.querySelector(`[data-qbadge="${id}"]`);
-    if(b){const ok=Object.values(m.answers).filter(v=>v.ok).length;b.textContent=m.quiz?`feito · ${ok}/${ANS[id].length}`:'por fazer';}
+    if(b){const ok=Object.values(m.answers).filter(v=>v.first).length;b.textContent=m.quiz?`feito · ${ok}/${ANS[id].length} à primeira`:'por fazer';}
   });
   const p=Math.round(done/TOTAL*100);
   document.getElementById('coursepct').textContent=p+'%';
@@ -29,21 +29,21 @@ document.querySelectorAll('[data-unit]').forEach(cb=>{
 
 function showAnswer(qz,id,qi,v,announce){
   const box=qz.querySelectorAll('.q')[qi], a=ANS[id][qi], ok=v===a.c;
-  box.querySelectorAll('.opt').forEach((o,k)=>{o.classList.toggle('right',k===a.c);o.classList.toggle('wrong',k===v&&!ok);o.querySelector('input').checked=k===v;});
+  box.querySelectorAll('.opt').forEach((o,k)=>{o.classList.toggle('right',ok&&k===v);o.classList.toggle('wrong',!ok&&k===v);o.querySelector('input').checked=k===v;});
   const fb=box.querySelector('.fb'); fb.hidden=false; fb.className='fb '+(ok?'right':'wrong');
-  fb.innerHTML=`<b>${ok?'Certo.':'Ainda não.'}</b> ${a.f[v]}`+(ok?'':`<br><b>Porque a outra está certa:</b> ${a.f[a.c]}`);
+  fb.innerHTML=`<b>${ok?'Certo.':'Ainda não.'}</b> ${a.f[v]}`+(ok?'':' Experimente outra opção.');
 }
 function score(qz,id){
-  const m=mod(id), n=ANS[id].length, answered=Object.keys(m.answers).length, ok=Object.values(m.answers).filter(x=>x.ok).length;
+  const m=mod(id), n=ANS[id].length, vals=Object.values(m.answers), done=vals.filter(x=>x.ok).length, first=vals.filter(x=>x.first).length;
   const s=qz.querySelector('.score');
-  if(answered===n){m.quiz=true;s.hidden=false;s.textContent=`Resultado: ${ok} de ${n} certas. ${ok===n?'Excelente!':'Leia o feedback das que falhou e repita quando quiser.'}`;}
+  if(done===n){m.quiz=true;s.hidden=false;s.textContent=`Quiz concluído: ${first} de ${n} certas à primeira tentativa. ${first===n?'Excelente!':'Releia o feedback das que falhou.'}`;}
   else s.hidden=true;
 }
 document.querySelectorAll('[data-quiz]').forEach(qz=>{
   const id=qz.dataset.quiz;
   qz.querySelectorAll('.q').forEach((box,qi)=>{
     box.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{
-      const v=+inp.value; mod(id).answers[qi]={v,ok:v===ANS[id][qi].c};
+      const v=+inp.value, prevA=mod(id).answers[qi]; mod(id).answers[qi]={v,ok:v===ANS[id][qi].c,first:prevA?prevA.first:v===ANS[id][qi].c};
       showAnswer(qz,id,qi,v); score(qz,id); save(); render();
     }));
     const prev=mod(id).answers[qi]; if(prev) showAnswer(qz,id,qi,prev.v);

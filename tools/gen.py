@@ -110,13 +110,19 @@ page("index.html", "Plataforma CAMUL · Grupo 3", "Plataforma do Grupo 3 de CAMU
 modlinks = "".join(
     f'<a class="modlink" href="#{m["id"]}" data-mod="{m["id"]}"><span class="n">{m["n"]}</span><span><h3>{E(m["title"])}</h3><p>{E(m["summary"])}</p></span><span class="st" data-st="{m["id"]}">{m["mins"]} min · por começar</span></a>'
     for m in MODULES)
+def vid_for(mid, lid):
+    for f, t, l in VIDEOS.get(mid, []):
+        if l == lid: return f
+    return None
 mods = ""
 for m in MODULES:
     units = "".join(
         f'<li><span class="ty">{E(t)}</span>' +
-        (f'<a href="{LECT}{lid}">{E(name)}</a>' if lid else f'<a href="#quiz-{m["id"]}">{E(name)}</a>') +
+        (f'<a href="#v-{vid_for(m["id"], lid)}">{E(name)}</a>' if lid and vid_for(m["id"], lid) else (f'<a href="{LECT}{lid}">{E(name)}</a>' if lid else f'<a href="#quiz-{m["id"]}">{E(name)}</a>')) +
         (f'<label><input type="checkbox" data-unit="{m["id"]}:{i}"> Vista</label>' if t != "Quiz" else f'<span class="pill" data-qbadge="{m["id"]}">por fazer</span>') +
         '</li>' for i, (t, name, lid) in enumerate(m["units"]))
+    vids = "".join(f'<figure id="v-{f}"><video controls preload="none" playsinline poster="videos/mooc/{f}.jpg" width="1280" height="720" aria-label="{E(t)}"><source src="videos/mooc/{f}.mp4" type="video/mp4"></video><figcaption>{E(t)} · <a href="{LECT}{l}">ver no Udemy</a></figcaption></figure>' for f, t, l in VIDEOS.get(m["id"], []))
+    vids_html = f'<div class="vid" aria-label="Vídeos do módulo">{vids}</div>' if vids else ""
     extra = f'<p class="related"><a href="{m["extra"][1]}">{E(m["extra"][0])}</a> (abre o Matterport)</p>' if m.get("extra") else ""
     rel = m["related"]
     qs = ""
@@ -138,7 +144,8 @@ for m in MODULES:
       <div class="prog" style="margin-top:20px"><div class="row"><span>Progresso do módulo</span><b data-pct="{m["id"]}">0%</b></div><div class="track"><i data-bar="{m["id"]}"></i></div></div>
     </div>
     <div>
-      <div class="quiz" id="quiz-{m["id"]}" data-quiz="{m["id"]}">
+      {vids_html}
+      <div class="quiz" id="quiz-{m["id"]}" data-quiz="{m["id"]}" style="margin-top:20px">
         <h3>Quiz: {E(m["title"].lower())}</h3>
         <p class="qcount">Escolha uma opção em cada pergunta. O feedback aparece logo.</p>
         {qs}
@@ -167,12 +174,12 @@ mooc = f'''
     <h1 class="h1">Acolher no Terreno</h1>
     <p class="lead">Toolkit para resposta imediata: cinco módulos curtos para voluntários sem formação, nas primeiras horas de um centro de acolhimento em situação de crise.</p>
     <div class="btns"><a class="btn primary" href="#m1">Começar pelo módulo 1</a><a class="btn ghost" href="{UDEMY}">Inscrever-me no Udemy</a></div>
-    <div class="meta" style="margin-top:28px"><span class="pill">5 módulos independentes</span><span class="pill">33 min de vídeo</span><span class="pill">25 perguntas com feedback</span><span class="pill">Tour 360°</span></div>
+    <div class="meta" style="margin-top:28px"><span class="pill">5 módulos independentes</span><span class="pill">33 min de vídeo</span><span class="pill">25 perguntas com feedback</span><span class="pill">12 vídeos</span><span class="pill">Tour 360°</span></div>
   </div>
 </header>
 <section class="band gut" aria-labelledby="h-mods">
   <div class="max">
-    <div class="sec-head"><p class="eyebrow">Módulos</p><h2 class="h2" id="h-mods">Escolha por onde começar.</h2><p>Cada módulo tem um objetivo de aprendizagem, as aulas no Udemy e um quiz. Marque as aulas que já viu: o progresso fica guardado neste browser.</p></div>
+    <div class="sec-head"><p class="eyebrow">Módulos</p><h2 class="h2" id="h-mods">Escolha por onde começar.</h2><p>Cada módulo tem um objetivo de aprendizagem, os vídeos das aulas e um quiz. Marque as aulas que já viu: o progresso fica guardado neste browser.</p></div>
     <div class="prog" style="margin-bottom:24px"><div class="row"><span>Progresso no curso</span><b id="coursepct">0%</b></div><div class="track"><i id="coursebar"></i></div></div>
     <div class="modlist">{modlinks}</div>
   </div>
